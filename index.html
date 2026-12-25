@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas, Harmony</title>
+<meta name="claude:search" content="A seven-slide Christmas love card for Harmony with a runaway No button, festive letters, photo frames and video spaces. Bright red, pink, green and gold.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(env(safe-area-inset-bottom,0px) + 10px);background:linear-gradient(150deg,#ff2e63,#a1127a 45%,#0f7a5a);color:#fff;font:600 1.2rem/1.35 "Cormorant Garamond",Georgia,serif;text-align:center}
+#stage{flex:1;min-height:0;position:relative;z-index:1}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;transition:opacity .5s}
+.slide.on{visibility:visible;opacity:1}
+.box{width:min(100%,540px);flex:none}
+h1{font-size:clamp(2rem,9vw,3.4rem);line-height:1.05;margin:0 0 12px;text-shadow:0 3px 12px #0005}
+p{margin:0 0 12px}
+.card{background:linear-gradient(#fffaf0,#ffe3ec);color:#541040;border:5px solid #ffc93c;border-radius:22px;padding:20px;box-shadow:0 16px 40px #0006}
+.card h1{color:#d3114f;text-shadow:none;font-size:clamp(1.8rem,7vw,2.6rem)}
+button{font:700 1.2rem "Cormorant Garamond",Georgia,serif;border:0;border-radius:99px;padding:12px 30px;background:#ffc93c;color:#541040;cursor:pointer;box-shadow:0 6px 16px #0004}
+button:disabled{opacity:.35}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#no{background:#16b98a;color:#fff;margin-left:16px;position:relative;z-index:9;touch-action:none;transition:left .15s,top .15s}
+#no.run{position:fixed;margin:0}
+.row{display:flex;gap:14px;justify-content:center}
+figure{margin:0;background:#fff;padding:8px 8px 24px;border-radius:8px;box-shadow:0 14px 30px #0007;rotate:-3deg}
+figure+figure{rotate:3deg}
+.frame{display:grid;place-items:center;background:linear-gradient(135deg,#ffd1e0,#c9f5e6);color:#541040;overflow:hidden}
+.frame>*{grid-area:1/1;min-width:0;min-height:0}
+.photo{width:min(40vw,230px);height:min(42vh,290px)}
+.video{width:min(76vw,420px);height:min(50vh,420px)}
+.frame img,.frame video{width:100%;height:100%;object-fit:cover}
+.frame video{object-fit:contain;z-index:1}
+nav{display:flex;gap:14px;justify-content:center;align-items:center;padding-top:8px;position:relative;z-index:1}
+nav button{padding:8px 22px}
+nav.hide{visibility:hidden}
+.bit{position:fixed;top:-30px;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.bit{display:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="slide"><div class="box">
+  <h1>Welcome, Harmony 🎄</h1>
+  <p>Harmony Oluomachi Njoku, I wrapped something just for you. Will you open it?</p>
+  <button id="yes">Yes, open it 🎁</button><button id="no">No</button>
+</div></section>
+
+<section class="slide"><div class="box card">
+  <h1>Merry Christmas, Harmony ❤️</h1>
+  <p>Back in late August we started talking, and my days haven’t been the same since.</p>
+  <p>May your Christmas sparkle like fairy lights, smell like party jollof and sound like your own laughter. 🎄✨</p>
+</div></section>
+
+<section class="slide"><div class="box">
+  <h1>Pretty as Christmas ✨</h1>
+  <div class="row">
+    <figure><div class="frame photo"><span>Photo 1</span><img src="us1.jpg" alt="Us, photo 1" onerror="this.remove()"></div></figure>
+    <figure><div class="frame photo"><span>Photo 2</span><img src="us2.jpg" alt="Us, photo 2" onerror="this.remove()"></div></figure>
+  </div>
+</div></section>
+
+<section class="slide"><div class="box card">
+  <h1>My wish for you, Oluomachi 🎁</h1>
+  <p>I wish you joy that rings louder than carols, rest for your heart and a table full of good things.</p>
+  <p>Thank you for your patience and your warmth. You’re the gift I didn’t know to ask for. 🔔</p>
+</div></section>
+
+<section class="slide"><div class="box">
+  <h1>Our little moments 🎬</h1>
+  <figure><div class="frame video"><span>Video 1</span><video src="video1.mp4" controls playsinline preload="metadata"></video></div></figure>
+</div></section>
+
+<section class="slide"><div class="box card">
+  <h1>Here’s to what’s next 🌟</h1>
+  <p>Harmony, I hope going onwards is even better: more talks, more laughter, more Christmases to celebrate.</p>
+  <p>May we be kinder on the hard days and louder on the happy ones. I love you. 💕</p>
+</div></section>
+
+<section class="slide"><div class="box">
+  <h1>Merry Christmas, Miss Njoku 💝</h1>
+  <figure><div class="frame video"><span>Video 2</span><video src="video2.mp4" controls playsinline preload="metadata"></video></div></figure>
+</div></section>
+</div>
+<nav><button id="prev">Back</button><span id="count" aria-live="polite"></span><button id="next">Next</button></nav>
+<script>
+const $=id=>document.getElementById(id), slides=[...document.querySelectorAll('.slide')], stage=$('stage'), no=$('no');
+let n=0;
+function fit(){
+  slides.forEach(s=>{const b=s.firstElementChild;b.style.scale=Math.min(1,(stage.clientHeight-12)/b.offsetHeight)});
+}
+function show(i){
+  n=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===n));
+  document.querySelectorAll('video').forEach(v=>v.pause());
+  document.querySelector('nav').classList.toggle('hide',n===0);
+  $('next').disabled=n===slides.length-1;
+  $('count').textContent=(n+1)+' of '+slides.length;
+  no.style.display=n?'none':'';
+  fit();
+}
+function flee(e){
+  e.preventDefault();
+  if(!no.classList.contains('run')){document.body.appendChild(no);no.classList.add('run')}
+  no.style.left=10+Math.random()*(innerWidth-no.offsetWidth-20)+'px';
+  no.style.top=10+Math.random()*(innerHeight-no.offsetHeight-20)+'px';
+}
+['pointerenter','pointerdown','click','focus'].forEach(t=>no.addEventListener(t,flee));
+$('yes').onclick=()=>show(1);
+$('prev').onclick=()=>show(n-1);
+$('next').onclick=()=>show(n+1);
+addEventListener('resize',fit);
+document.fonts.ready.then(fit);
+for(let i=0;i<28;i++){
+  const d=document.createElement('span'), t=7+Math.random()*8;
+  d.className='bit';
+  d.textContent=['❤️','❄️','✨','💖','🎄'][i%5];
+  d.style.cssText=`left:${Math.random()*100}vw;font-size:${12+Math.random()*14}px;animation-duration:${t}s;animation-delay:-${Math.random()*t}s`;
+  document.body.appendChild(d);
+}
+show(0);
+</script>
+</body>
+</html>
